@@ -14,16 +14,16 @@ Backend forecast berbasis **FastAPI** dengan satu model: **StatsForecast AutoARI
 
 | Endpoint | Query | Keterangan |
 |---|---|---|
-| `GET /bi-apps/api/health` | - | Cek status |
-| `GET /bi-apps/api/clean_data` | `category?, year?, extend?` | Data bersih bulanan |
-| `GET /bi-apps/api/billing` | `year?` | Data billing listrik & gas |
-| `GET /bi-apps/api/forecast` | `model=autoarima, category, year` | Forecast 12 bulan untuk tahun terpilih |
-| `GET /bi-apps/api/historical_forecast` | `model=autoarima, category, year?` | Historical/fitted forecast |
-| `GET /bi-apps/api/evaluation` | `model=autoarima, category` | MAE, RMSE, MAPE (backtest 12 bulan) |
-| `GET /bi-apps/api/forecast_fg` | `year?` | Forecast Finish Good (productKl) |
-| `GET /bi-apps/api/forecast_compare` | `year, category` | Forecast satu model + interval |
-| `GET /bi-apps/api/future_insight` | - | Ringkasan, KPI, kapasitas, biaya |
-| `GET /bi-apps/api/var_correlation` | - | Korelasi, regresi, VIF |
+| `GET /bi-apps/health` | - | Cek status |
+| `GET /bi-apps/clean_data` | `category?, year?, extend?` | Data bersih bulanan |
+| `GET /bi-apps/billing` | `year?` | Data billing listrik & gas |
+| `GET /bi-apps/forecast` | `model=autoarima, category, year` | Forecast 12 bulan untuk tahun terpilih |
+| `GET /bi-apps/historical_forecast` | `model=autoarima, category, year?` | Historical/fitted forecast |
+| `GET /bi-apps/evaluation` | `model=autoarima, category` | MAE, RMSE, MAPE (backtest 12 bulan) |
+| `GET /bi-apps/forecast_fg` | `year?` | Forecast Finish Good (productKl) |
+| `GET /bi-apps/forecast_compare` | `year, category` | Forecast satu model + interval |
+| `GET /bi-apps/future_insight` | - | Ringkasan, KPI, kapasitas, biaya |
+| `GET /bi-apps/var_correlation` | - | Korelasi, regresi, VIF |
 
 Kategori: `indexEnergy`, `electricity`, `naturalGas`, `productKl` (`finishGood` dialias ke `productKl`).
 
