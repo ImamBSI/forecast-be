@@ -63,6 +63,30 @@ year,month,electricity,naturalGas,productKl,indexEnergy
 - `indexEnergy` opsional; kalau kosong dihitung dari `(electricity*0.0036 + naturalGas*1.055056) / productKl`.
 - `electricity_cost` dan `naturalGas_cost` opsional; kalau kosong dihitung dari tarif default di `.env`.
 
+## Bentuk response `clean_data`
+
+```json
+{
+  "data": [
+    {
+      "year": "2021",
+      "month": "01",
+      "values": {
+        "electricity": 739255.48,
+        "naturalGas": 8393.78,
+        "productKl": 8393.78,
+        "indexEnergy": 1.372114
+      },
+      "costs": {
+        "electricity": 997994900.13,
+        "naturalGas": 881347132.82
+      }
+    }
+  ],
+  "years": ["2021", "2022", "2023", "2024", "2025"]
+}
+```
+
 ## Mengganti sumber data (DB/API)
 
 Tambahkan class baru di `app/data/source.py` yang mengimplementasikan `load() -> DataSnapshot`, lalu daftarkan di `build_data_source()`. Service forecast/analytics tidak perlu diubah karena hanya bergantung pada `DataSnapshot.frame`.

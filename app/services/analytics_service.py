@@ -58,19 +58,20 @@ class AnalyticsService:
 
         rows: list[dict[str, Any]] = []
         for _, row in selected.iterrows():
-            values = {
-                "electricity": _round(row["electricity"], 2),
-                "naturalGas": _round(row["naturalGas"], 2),
-                "indexEnergy": _round(row["indexEnergy"], 6),
-                "productKl": _round(row["productKl"], 2),
-            }
-            # Flatten juga di top-level supaya kompatibel dengan hook lama (item[category]).
             rows.append(
                 {
                     "year": str(int(row["year"])),
                     "month": str(row["month"]).zfill(2),
-                    "values": values,
-                    **values,
+                    "values": {
+                        "electricity": _round(row["electricity"], 2),
+                        "naturalGas": _round(row["naturalGas"], 2),
+                        "productKl": _round(row["productKl"], 2),
+                        "indexEnergy": _round(row["indexEnergy"], 6),
+                    },
+                    "costs": {
+                        "electricity": _round(row["electricity_cost"], 2),
+                        "naturalGas": _round(row["naturalGas_cost"], 2),
+                    },
                 }
             )
         return {"data": rows, "years": all_years, "extend": bool(extend)}
